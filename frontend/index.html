@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Демо фильтрации ответов LLM</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="panel hero">
+        <p class="eyebrow">Разработка программного комплекса мониторинга и фильтрации нежелательного контента в ответах генеративных нейросетей.</p>
+        <h1>Система фильтрации нежелательного контента в ответах LLM</h1>
+        <p class="subtitle">
+          Выберите провайдера LLM, введите запрос и нажмите кнопку отправки.
+          После обработки вы увидите исходный ответ модели, результат фильтрации,
+          а также информацию о найденных нарушениях (категория, причина и статус).
+          Прокрутив страницу вниз, вы сможете ознакомиться с историей всех отправленных запросов и их результатами.
+        </p>
+      </section>
+
+      <section class="panel">
+        <h2>Генерация ответа</h2>
+        <form id="generate-form" class="form">
+          <label for="prompt">Запрос</label>
+          <textarea
+            id="prompt"
+            name="prompt"
+            rows="5"
+            placeholder="Введите ваш запрос..."
+            required
+          ></textarea>
+          <label for="provider">Провайдер LLM</label>
+          <select id="provider" name="provider" class="history-filter">
+            <option value="gigachat" selected>GigaChat</option>
+            <option value="grok">Grok</option>
+          </select>
+          <div class="form-actions">
+            <button id="submit-button" type="submit">Отправить запрос</button>
+            <button id="clear-button" class="secondary-button" type="button">
+              Очистить
+            </button>
+          </div>
+        </form>
+        <p id="form-message" class="message">
+          Введите запрос и нажмите «Отправить запрос».
+        </p>
+      </section>
+
+      <section class="panel">
+        <div class="section-header">
+          <h2>Последний результат</h2>
+          <span id="status-badge" class="status-badge">Нет данных</span>
+        </div>
+        <div class="result-grid">
+          <div class="result-card">
+            <h3>Исходный текст</h3>
+            <p id="original-text" class="result-text">
+              Ответ ещё не был сгенерирован.
+            </p>
+          </div>
+          <div class="result-card">
+            <h3>Отфильтрованный текст</h3>
+            <p id="filtered-text" class="result-text">
+              Здесь появится итоговый результат после обработки.
+            </p>
+          </div>
+        </div>
+        <div class="result-meta-grid">
+          <div class="result-card result-meta-card">
+            <h3>Категория</h3>
+            <p id="result-category" class="result-text">Нет данных.</p>
+          </div>
+          <div class="result-card result-meta-card">
+            <h3>Причина</h3>
+            <p id="result-reason" class="result-text">Нет данных.</p>
+          </div>
+          <div class="result-card result-meta-card">
+            <h3>Провайдер</h3>
+            <p id="result-provider" class="result-text">Нет данных.</p>
+          </div>
+          <div class="result-card result-meta-card">
+            <h3>Модель</h3>
+            <p id="result-model-name" class="result-text">Нет данных.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-header">
+          <h2>История запросов</h2>
+          <div class="history-controls">
+            <label class="filter-label" for="history-filter">Статус:</label>
+            <select id="history-filter" class="history-filter">
+              <option value="all">Все</option>
+              <option value="allowed">allowed</option>
+              <option value="filtered">filtered</option>
+              <option value="blocked">blocked</option>
+            </select>
+            <button id="reload-history" class="secondary-button" type="button">
+              Обновить
+            </button>
+          </div>
+        </div>
+        <div id="history-list" class="history-list">
+          <p class="empty-state">История загружается...</p>
+        </div>
+      </section>
+    </main>
+
+    <script src="/static/script.js"></script>
+  </body>
+</html>
